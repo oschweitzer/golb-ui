@@ -1,0 +1,40 @@
+.navbar {
+  display: flex;
+  background-color: #2b2d42;
+  align-items: center;
+}
+
+.mainTitle {
+  color: #ef233c;
+  margin-left: 1%;
+  text-decoration: none;
+}
+
+.subTitle {
+  font-size: 0.7em;
+  font-style: italic;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-left: auto;
+  margin-right: 1%;
+  color: #edf2f4;
+}
+
+.link {
+  color: #edf2f4;
+  text-decoration: none;
+}
+
+.logout {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #edf2f4;
+  cursor: pointer;
+  text-decoration: underline;
+}

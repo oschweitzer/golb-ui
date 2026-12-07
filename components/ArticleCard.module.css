@@ -1,0 +1,29 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 20%;
+  min-width: 20%;
+  margin: 1%;
+  border: 1px solid #eeeeee;
+  box-shadow: 2px 2px 2px #cccccc;
+  padding: 1%;
+  border-radius: 5px;
+}
+
+.card:hover {
+  box-shadow: 2px 2px 2px #8d99ae;
+}
+
+.preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 20;
+  line-clamp: 20;
+  overflow: hidden;
+  text-align: justify;
+}
+
+.card hr {
+  align-self: stretch;
+  width: auto;
+}

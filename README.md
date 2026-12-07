@@ -1,61 +1,53 @@
 # Golb UI
 
-This application written with React is th user interface of the Golb application.
-It works with the [golb-api](https://github.com/oschweitzer/golb-api), so don't forget o run the API locally first.
+User interface of the Golb blog application, written with [Next.js](https://nextjs.org/) (App Router) and React.
+It works with the [golb-api](https://github.com/oschweitzer/golb-api), so don't forget to run the API locally first.
 
 ## Dependencies
 
-- [Node.js](https://nodejs.org/en/)
-- [styled-components](https://styled-components.com/)
-- [prop-types](https://www.npmjs.com/package/prop-types)
-- [Apollo client](https://www.apollographql.com/docs/react/) & [GraphQL](https://www.npmjs.com/package/graphql) (for querying the API)
-- [Redux](https://redux.js.org/)
+- [Node.js](https://nodejs.org/en/) 22.12 or later
+- [Next.js](https://nextjs.org/) 16 and [React](https://react.dev/) 19, in TypeScript
+- [Apollo Client](https://www.apollographql.com/docs/react/) 4 and its [Next.js integration](https://github.com/apollographql/apollo-client-integrations), with [GraphQL](https://www.npmjs.com/package/graphql), for querying the API
+- [Biome](https://biomejs.dev/) for linting and formatting, [Vitest](https://vitest.dev/) and Testing Library for the tests
 
 ## Install
 
-- `npm i`
+```bash
+npm install
+cp .env.example .env.local   # optional, only to change the API URL
+```
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Usage
 
-## Available Scripts
+Start [golb-api](https://github.com/oschweitzer/golb-api) (it listens on port 3000), then:
 
-In the project directory, you can run:
+```bash
+npm run dev
+```
 
-### `npm start`
+Open http://localhost:3001 if port 3000 is taken by the API (Next.js picks the next free port), or run `npm run dev -- -p 3001` to choose it.
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Configuration
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+| Variable                  | Description                                      | Default                         |
+| ------------------------- | ------------------------------------------------ | ------------------------------- |
+| `NEXT_PUBLIC_GRAPHQL_URL` | URL of the GraphQL endpoint, read by the browser | `http://localhost:3000/graphql` |
 
-### `npm test`
+It is inlined at build time: set it before `npm run build`.
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Scripts
 
-### `npm run build`
+| Command             | Description                                 |
+| ------------------- | ------------------------------------------- |
+| `npm run dev`       | Start the development server                |
+| `npm run build`     | Build for production                        |
+| `npm start`         | Serve the production build                  |
+| `npm test`          | Run the tests once (`test:watch` to watch)  |
+| `npm run lint`      | Lint with Biome                             |
+| `npm run format`    | Format with Biome (`format:check` to check) |
+| `npm run typecheck` | Type-check with TypeScript                  |
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Notes
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- The API does not verify the JSON Web Tokens it issues yet, so logging in only stores your email in memory (it is lost on reload) and posts articles in your name.
+- Recent articles are sorted with the `createdAt` field of the API.

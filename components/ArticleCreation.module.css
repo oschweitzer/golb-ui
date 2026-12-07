@@ -1,0 +1,12 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  max-width: 40em;
+  margin: 1em 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5em;
+}
